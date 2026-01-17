@@ -1,0 +1,7 @@
+/data/addr.json
+/data/auth.json
+/data/k.pub
+/www/**/robots.txt
+/www/**/.htaccess
+/www/**/.user.ini
+/www/**/favicon*

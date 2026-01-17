@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>Twitch Authentication</title>
+  <style>
+   body{
+    background-color: #EFEEF1;
+    transition: background-color 1000ms ease-in;
+    font-family: sans-serif;
+    line-height: 1.4rem;
+    margin: 0;
+   }
+   #msgBox{
+    padding: 20px 30px;
+    margin: 20px auto;
+    overflow: hidden;
+    color: #000000;
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    width: 420px;
+    border-radius: 2px;
+   }
+   #heading{
+    text-align: center;
+    padding-bottom: 19px;
+    font-size: 40px;
+    height: 44px;
+    font-weight: bold;
+    color: #FFFFFF;
+   }
+   #heading.success{text-shadow: 0px 2px 6px #9146FF;}
+   #heading.error{text-shadow: 0 2px 6px #FF0000;}
+   #title{font-size: 18px; text-align: center; padding-bottom: 25px; border-bottom: 1px solid #dad8de;}
+   #title strong{display: block;}
+   #success{font-size: 16px; padding: 25px 10px 0;}
+   #next{font-size: 14px; padding: 25px 10px 15px;}
+   .test{font-size: 15px; padding: 10px 10px 0 calc(10px + 0.5em);}
+   .test.last{padding-bottom: 25px; border-bottom: 1px solid #dad8de;}
+   #expires{font-size: 13px; font-weight: bold; padding: 25px 10px 10px calc(10px + 1em);}
+   #expires .icon{color: #C0C0C0;}
+   #redir{
+    padding: 0 20px;
+    text-align: center;
+    font-size: 16px;
+    width: calc(100% - 40px);
+   }
+   a{
+    color: #FFFFFF;
+    background-color: #9146FF;
+    display: block;
+    border-radius: 4px;
+    text-decoration: none;
+    padding: 0.5em 1.2em;
+    background-image: linear-gradient(to right, #772CE8 0%, #772CE8 49%, #9146FF 51%, #9146FF 100%);
+    background-size: 200% 200%;
+    animation: pb 1000ms linear;
+   }
+   a:hover{background-color: #772CE8; background-image: none;}
+   @keyframes pb{
+    0%{background-position: 100% 0%}
+    50%{background-position: 50% 0%}
+    100%{background-position: 0% 0%}
+   }
+   #redir.error{
+    color: #FFFFFF;
+    font-weight: bold;
+    background-color: #A0A0A0;
+    padding: 0.5em 1.2em;
+    box-shadow: 2px 2px 3px #000000;
+   }
+   #redir input{width: calc(100% - 4.5em); margin-left: 1em; font-size: 110%;}
+  </style>
+  <script>
+   setTimeout(function(){window.location = '%URI%';}, 1000);
+   setTimeout(
+    function(){
+     for(const rule of document.styleSheets[0].cssRules){
+      if (rule.selectorText !== 'body')
+       continue;
+      rule.style.setProperty('background-color', '#EFEEF1', 'important');
+      break;
+     }
+     document.getElementById('heading').innerHTML = 'error';
+     document.getElementById('heading').classList.replace('success', 'error');
+     document.getElementById('next').textContent = 'Unfortunately, there was an error while redirecting back to the Emote Wall URL.';
+     document.getElementById('testA').innerHTML = '&bull;&emsp;If you\'re in a web browser, please go to the new address manually.';
+     document.getElementById('testB').innerHTML = '&bull;&emsp;If you\'re in OBS, please contact me directly for assistance.';
+     document.getElementById('expires').innerHTML = '<span class="icon">&#x21AA;</span>&ensp;You can also try to copy the URL below to finish the redirect manually.';
+     document.getElementById('redir').innerHTML = 'URL: <input type="text" readonly="readonly" value="%URI%">';
+     document.getElementById('redir').classList.add('error');
+    },
+    3500
+   );
+  </script>
+ </head>
+ <body>
+  <div id="msgBox">
+   <div id="heading" class="success">twitch</div>
+   <div id="title">
+    <strong>RealityRipple's Home-Made Emote Wall</strong>
+    has received your Twitch token
+   </div>
+   <div id="success">Thank You for Authorizing your Twitch account!</div>
+   <div id="next">When this message disappears, your Emote Wall should be ready.</div>
+   <div id="testA" class="test">&bull;&emsp;Please test the result by posting an emote in your chat once this message disappears.</div>
+   <div id="testB" class="test last">&bull;&emsp;Make sure to also try any commands you set up, such as <code>!kappagen</code>.</div>
+   <div id="expires"><span class="icon">&#x23F2;</span>&ensp;The Emote Wall may need to be re-authenticated if you don't use it at least once a month</div>
+   <div id="redir"><a href="%URI%">Continue</a></div>
+  </div>
+ </body>
+</html>

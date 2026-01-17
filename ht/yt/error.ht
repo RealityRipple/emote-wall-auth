@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>YouTube Authentication Error</title>
+  <style>
+   body{
+    --body-bg: #F0F4F9;
+    --msgbox-bg: #FFFFFF;
+    --msgbox-fg: #000000;
+    --heading-fg: #444746;
+    --heading-line: #C4C7C5;
+    --button-outline: #747775;
+    --button-bg: #FFFFFF;
+    --button-sel: #F5F8FD;
+    --button-fg: #0B57D0;
+    background-color: var(--body-bg) !important;
+    font-family: sans-serif;
+    line-height: 1.4rem;
+    margin: 0;
+   }
+   @media (prefers-color-scheme: dark){
+    body{
+     --body-bg: #1E1F20;
+     --msgbox-bg: #0E0E0E;
+     --msgbox-fg: #FFFFFF;
+     --heading-fg: #C4C7C5;
+     --heading-line: #444746;
+     --button-outline: #8E918F;
+     --button-bg: #000000;
+     --button-sel: #141517;
+     --button-fg: #99C7FA;
+    }
+   }
+
+   #centerBox{display: flex; justify-content: center; align-items: center; min-height: 100vh;}
+   #msgBox{
+    margin: 0 200px;
+    overflow: hidden;
+    color: var(--msgbox-fg);
+    background-color: var(--msgbox-bg);
+    min-width: 840px;
+    max-width: 1040px;
+    border-radius: 28px;
+   }
+   #heading{
+    padding: 20px 30px 0;
+    font-size: 15px;
+    height: 31px;
+    font-weight: bold;
+    color: var(--heading-fg);
+    border-bottom: 1px solid var(--heading-line);
+   }
+   #container{
+    margin: 20px 25px 0;
+    display: flex;
+    flex-direction: row;
+    flex-grow: 1;
+   }
+   #title{
+    font-size: 36px;
+    white-space: nowrap;
+    flex-basis: 50%;
+    flex-grow: 1;
+    max-width: 50%;
+   }
+   #title img{display: block; width: 48px; height: 48px; vertical-align: top; margin-left: 1px; margin-right: 7px;}
+   #title span{
+    margin: 24px 0;
+    display: block;
+    width: calc(100% - 66px);
+    vertical-align: top;
+    white-space: normal;
+    line-height: 1.3;
+   }
+   #message{flex-basis: 50%; flex-grow: 1; max-width: 50%;}
+   @media only screen and (max-width: 992px){
+    #msgBox{
+     margin: 0 auto;
+     width: 480px;
+     min-width: 480px;
+     max-width: 480px;
+    }
+    #container{flex-direction: column;}
+    #title{max-width: unset;}
+    #message{max-width: unset;}
+   }
+   #issue{font-size: 17px; padding-top: 11px;}
+   #typeinfo{font-size: 14px; padding: 25px 0 5px;}
+   #descr{font-size: 15px; padding: 5px 2px 25px;}
+   #redir{
+    padding: 0 2px;
+    text-align: center;
+    font-size: 14px;
+    width: calc(100% - 4px);
+    margin-bottom: 30px;
+   }
+   a{
+    color: var(--button-fg);
+    background-color: var(--button-bg);
+    border: 1px solid var(--button-outline);
+    display: inline-block;
+    width: 35%;
+    border-radius: 2em;
+    text-decoration: none;
+    padding: 0.5em 1.2em;
+    background-size: 200% 200%;
+    animation: pb 1000ms linear;
+    font-weight: bold;
+   }
+   a:hover{background-color: var(--button-sel);}
+  </style>
+  <script>
+   function goBack(ev){
+    ev.preventDefault();
+    window.history.go(-1);
+   }
+   function initO(){
+    document.getElementById('cmdReAuth').addEventListener('click', goBack);
+   }
+   window.addEventListener('load', initO);
+  </script>
+ </head>
+ <body>
+  <div id="centerBox">
+   <div id="msgBox">
+    <div id="heading">YouTube Authentication Error</div>
+    <div id="container">
+     <div id="title">
+      <img alt="EmoteWall" src="%HOST%/favicon-48x48.png">
+      <span>RealityRipple's Home-Made Emote Wall ran into a problem</span>
+     </div>
+     <div id="message">
+      <div id="issue">There was an issue authenticating your YouTube account:</div>
+      <div id="typeinfo">YouTube returned a %ERR_TYPE% error.</div>
+      <div id="descr">%ERR_DESC%</div>
+      <div id="redir"><a href="#" id="cmdReAuth">Re-Authenticate</a> &emsp; <a href="%URI%">Cancel</a></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </body>
+</html>
