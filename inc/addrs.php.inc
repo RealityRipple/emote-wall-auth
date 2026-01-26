@@ -1,5 +1,5 @@
 <?php
- $JSON_ADDR = '../data/addr.json';
+ $JSON_ADDR = __DIR__.'/../data/addr.json';
 
  $ADDR_BARE = array(
   'global' => array(
