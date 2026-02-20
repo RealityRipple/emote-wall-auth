@@ -28,3 +28,4 @@ The `data/` directory contains three example files - real instances of these fil
 ### Additional Considerations
  - Setting a manual `session.cookie_domain` for the return/redirect process may be suggested in some server setups.
  - Trovo's `gql.php` may require the HTTP `Authorization` header to be passed, rather than parsed by your server. Please ensure your webserver provides this header as `REDIRECT_HTTP_AUTHORIZATION`, or change the name using the `$AUTH_HEADER` variable.
+ - Twitch's `helix.php` benefits from path redirection; requests can be sent with the path as a `p=` query parameter, but will look cleaner by using path redirection to send everything after `/helix/` to the file as that parameter.

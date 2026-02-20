@@ -14,7 +14,8 @@
   'twitch' => array(
    'login' =>    'https://id.twitch.tv/oauth2/authorize',
    'refresh' =>  'https://id.twitch.tv/oauth2/token',
-   'validate' => 'https://id.twitch.tv/oauth2/validate'
+   'validate' => 'https://id.twitch.tv/oauth2/validate',
+   'helix' =>    'https://api.twitch.tv/helix/'
   ),
   'youtube' => array(
    'login' =>    'https://accounts.google.com/o/oauth2/v2/auth',
