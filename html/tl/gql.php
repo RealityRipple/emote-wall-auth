@@ -85,6 +85,13 @@
   }
  }
 
+ function fail($status, $error)
+ {
+  http_response_code($status);
+  header('Content-Type: application/json');
+  exit(json_encode(array('error' => true, 'message' => $error)));
+ }
+
  function getInfo($cID, $oID)
  {
   $url = addrOf('trovo', 'validate');
@@ -115,16 +122,10 @@
    $myCliID = $jAuth['trovo']['client_id'];
  }
  if ($myCliID === false)
- {
-  http_response_code(500);
-  exit(json_encode(array('error' => true, 'message' => 'Trovo API Unavailable')));
- }
+  fail(500, 'Trovo API Unavailable');
 
  if (!array_key_exists($AUTH_HEADER, $_SERVER))
- {
-  http_response_code(401);
-  exit(json_encode(array('error' => true, 'message' => 'Missing Authorization')));
- }
+  fail(401, 'Missing Authorization');
 
  $cliID = false;
  foreach ($cliHdrs as $k => $v)
@@ -135,42 +136,24 @@
   break;
  }
  if (!$cliID)
- {
-  http_response_code(401);
-  exit(json_encode(array('error' => true, 'message' => 'Missing Authorization')));
- }
+  fail(401, 'Missing Authorization');
 
  if ($cliID !== $myCliID)
- {
-  http_response_code(401);
-  exit(json_encode(array('error' => true, 'message' => 'Invalid Authorization')));
- }
+  fail(401, 'Invalid Authorization');
 
  $oAuth = $_SERVER[$AUTH_HEADER];
  if (strlen($oAuth) !== 38 || substr($oAuth, 0, 6) !== 'OAuth ')
- {
-  http_response_code(401);
-  exit(json_encode(array('error' => true, 'message' => 'Invalid Authorization')));
- }
+  fail(401, 'Invalid Authorization');
 
  $info = getInfo($cliID, $oAuth);
  if (!$info)
- {
-  http_response_code(403);
-  exit(json_encode(array('error' => true, 'message' => 'Invalid Authorization')));
- }
+  fail(403, 'Invalid Authorization');
 
  if (!array_key_exists('client_ID', $info) || $info['client_ID'] !== $myCliID)
- {
-  http_response_code(401);
-  exit(json_encode(array('error' => true, 'message' => 'Invalid Authorization')));
- }
+  fail(401, 'Invalid Authorization');
 
  if (!array_key_exists('uid', $info))
- {
-  http_response_code(401);
-  exit(json_encode(array('error' => true, 'message' => 'Invalid Authorization')));
- }
+  fail(401, 'Invalid Authorization');
 
  $hHdrs = array();
  $hHdrs[] = 'Accept: */*';
