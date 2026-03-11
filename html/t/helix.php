@@ -145,10 +145,7 @@
   fail(500, 'API Unavailable', 'Proxy Offline');
 
  $knownRedirs = array(
-  'users' => array(
-   'id' => array(400, 'Bad Request', 'The id or login query parameter is required unless the request uses a user access token.'),
-   'login' => array(400, 'Bad Request', 'The id or login query parameter is required unless the request uses a user access token.')
-  ),
+  'users' => array('id|login' => array(400, 'Bad Request', 'The id or login query parameter is required unless the request uses a user access token.')),
   'bits/cheermotes' => array(),
   'channels' => array('broadcaster_id' => array(400, 'Bad Request', 'Missing required parameter "broadcaster_id"')),
   'teams' => array('id' => array(400, 'Bad Request', 'The id query parameter is required.')),
@@ -164,7 +161,23 @@
   fail(404, 'Not Found');
  foreach ($knownRedirs[$redirTo] as $query => $fail)
  {
-  if (!array_key_exists($query, $_GET))
+  if (!str_contains($query, '|'))
+  {
+   if (!array_key_exists($query, $_GET))
+    fail(...array_values($fail));
+   continue;
+  }
+  $aQ = explode('|', $query);
+  $found = false;
+  for ($i = 0; $i < count($aQ); $i++)
+  {
+   if (array_key_exists($aQ[$i], $_GET))
+   {
+    $found = true;
+    break;
+   }
+  }
+  if (!$found)
    fail(...array_values($fail));
  }
 
