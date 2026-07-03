@@ -23,9 +23,6 @@
  $scOK['kick'][] = 'channel:read';
  $scOK['kick'][] = 'events:subscribe';
 
- $scOK['trovo'] = array();
- $scOK['trovo'][] = 'chat_connect';
-
  require_once($PATH_BASE.'inc/addrs.php.inc');
  require_once($PATH_BASE.'inc/err.php.inc');
  require_once($PATH_BASE.'inc/redir.php.inc');
@@ -43,7 +40,6 @@
    case 'twitch':
    case 'youtube':
    case 'kick':
-   case 'trovo':
     $svc = $_POST['v'];
     break;
   }
@@ -124,10 +120,6 @@
     errHTML('svc', 'Kick API Unavailable');
    $uParams['code_challenge'] = $jAuth['kick']['challenge'];
    $uParams['code_challenge_method'] = $jAuth['kick']['challenge_method'];
-   break;
-  case 'trovo':
-   $sName = 'Trovo';
-   $url = addrOf('trovo', 'login');
    break;
   default:
    $sName = 'Twitch';

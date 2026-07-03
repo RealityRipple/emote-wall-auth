@@ -8,7 +8,6 @@
    'twitch' =>   'https://ew.realityripple.com/t/login',
    'youtube' =>  'https://ew.realityripple.com/yt/login',
    'kick' =>     'https://ew.realityripple.com/k/login',
-   'trovo' =>    'https://ew.realityripple.com/tl/login',
    'return' =>   'https://ew.realityripple.com'
   ),
   'twitch' => array(
@@ -27,14 +26,6 @@
    'login' =>    'https://id.kick.com/oauth/authorize',
    'refresh' =>  'https://id.kick.com/oauth/token',
    'channel' =>  'https://api.kick.com/public/v1/channels'
-  ),
-  'trovo' => array(
-   'login' =>    'https://open.trovo.live/page/login.html',
-   'auth' =>     'https://open-api.trovo.live/openplatform/exchangetoken',
-   'refresh' =>  'https://open-api.trovo.live/openplatform/refreshtoken',
-   'channel' =>  'https://open-api.trovo.live/openplatform/getusers',
-   'validate' => 'https://open-api.trovo.live/openplatform/validate',
-   'gql' =>      'https://api-web.trovo.live/graphql'
   ),
   'streamelements' => array(
    'refresh' =>  'https://api.streamelements.com/oauth2/token'
